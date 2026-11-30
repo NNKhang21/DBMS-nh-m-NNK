@@ -1,0 +1,17 @@
+services:
+  sqlserver:
+    image: ${SQLSERVER_IMAGE:?Dien_image_va_tag_SQL_Server_da_chot}
+    container_name: ${SQLSERVER_CONTAINER:?Dien_ten_container}
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA:?Doc_dieu_khoan_va_dien_gia_tri_chap_nhan}
+      MSSQL_PID: ${MSSQL_PID:?Dien_edition_hoac_PID_phu_hop}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Dien_mat_khau_cuc_bo}
+    ports:
+      - "127.0.0.1:${SQLSERVER_HOST_PORT:?Dien_cong_host_con_trong}:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+    name: ${SQLSERVER_VOLUME:?Dien_ten_named_volume}
